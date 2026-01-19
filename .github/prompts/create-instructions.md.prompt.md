@@ -1,0 +1,4 @@
+---
+agent: Instructions Generator
+---
+Take the information below and generate an agent instruction .md file in markdown format in the /docs directory. If a .md file with the same name already exists, update it with the new information, otherwise generate an appropriate filename based on the generated content. Make sure the instructions are clear and concise for an AI coding agent to follow when contributing to the Link Shortener project and ensure the AGENTS.md file references this new or updated file. If no information is provided, prompt the user to give necessary deatails abgout the layer of architecture or coding standards to document.
