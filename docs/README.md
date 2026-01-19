@@ -47,7 +47,7 @@ All code in this project must adhere to the standards defined in these instructi
 **Use When**:
 - Creating API endpoints
 - Writing Server Actions
-- Implementing authentication
+- Implementing business logic
 - Handling form submissions
 - Server-side data processing
 
@@ -60,7 +60,26 @@ All code in this project must adhere to the standards defined in these instructi
 - Security best practices
 - Caching strategies
 
-### 4. [Database Instructions](./database-instructions.md)
+### 4. [Authentication Instructions](./authentication-instructions.md)
+**Purpose**: Authentication patterns and security with Clerk  
+**Use When**:
+- Implementing user authentication
+- Protecting routes and API endpoints
+- Managing user sessions
+- Accessing user data
+- Verifying ownership of resources
+
+**Key Topics**:
+- Clerk integration patterns
+- Server-side authentication (`auth()`, `currentUser()`)
+- Client-side components and hooks
+- Middleware configuration
+- Protected routes
+- User data ownership
+- Security best practices
+- Webhook integration
+
+### 5. [Database Instructions](./database-instructions.md)
 **Purpose**: Standards for database schema and queries  
 **Use When**:
 - Defining database tables
@@ -78,7 +97,7 @@ All code in this project must adhere to the standards defined in these instructi
 - Relations and joins
 - Transactions
 
-### 5. [TypeScript Instructions](./typescript-instructions.md)
+### 6. [TypeScript Instructions](./typescript-instructions.md)
 **Purpose**: Type safety and TypeScript best practices  
 **Use When**:
 - Defining types and interfaces
@@ -114,11 +133,13 @@ When generating code for this project:
 |----------|-----------------|---------------------|
 | Creating a new page | Frontend Instructions | TypeScript Instructions |
 | Building a form | Frontend Instructions | Backend Instructions |
-| Adding API endpoint | Backend Instructions | Database Instructions, TypeScript Instructions |
+| Adding API endpoint | Backend Instructions | Authentication Instructions, Database Instructions, TypeScript Instructions |
 | Creating database table | Database Instructions | TypeScript Instructions |
-| Adding server action | Backend Instructions | Database Instructions |
+| Adding server action | Backend Instructions | Authentication Instructions, Database Instructions |
 | Building UI component | Frontend Instructions | TypeScript Instructions |
-| Adding authentication | Backend Instructions | Frontend Instructions |
+| Implementing authentication | Authentication Instructions | Backend Instructions, Database Instructions |
+| Protecting routes | Authentication Instructions | Backend Instructions |
+| User data queries | Database Instructions | Authentication Instructions |
 
 ## Code Generation Checklist
 
@@ -145,6 +166,15 @@ Use this checklist when generating or reviewing code:
 - [ ] Error responses consistent
 - [ ] Database queries filtered by user ID
 - [ ] Proper HTTP status codes used
+- [ ] Ownership verified on mutations
+
+### Authentication
+- [ ] `userId` obtained from `auth()` server-side
+- [ ] All user data filtered by `userId`
+- [ ] Ownership checks before updates/deletes
+- [ ] Protected routes use middleware
+- [ ] No client-provided `userId` trusted
+- [ ] Proper error handling for unauthorized access
 
 ### Database
 - [ ] Schema properly typed

@@ -11,6 +11,7 @@ Before generating any code, **ALWAYS** read the relevant instruction files in th
 - **[docs/frontend-instructions.md](./docs/frontend-instructions.md)** - Frontend/UI development standards
 - **[docs/backend-instructions.md](./docs/backend-instructions.md)** - API routes and server actions
 - **[docs/database-instructions.md](./docs/database-instructions.md)** - Database schema and queries
+- **[docs/authentication-instructions.md](./docs/authentication-instructions.md)** - Authentication with Clerk
 - **[docs/typescript-instructions.md](./docs/typescript-instructions.md)** - TypeScript standards
 
 ## Quick Start for Agents
@@ -26,6 +27,7 @@ Ask yourself:
 - Is this **frontend** (UI/components)? → Read `frontend-instructions.md`
 - Is this **backend** (API/server)? → Read `backend-instructions.md`  
 - Is this **database** (schema/queries)? → Read `database-instructions.md`
+- Is this **authentication** (auth/users)? → Read `authentication-instructions.md`
 - Does it involve **types**? → Always read `typescript-instructions.md`
 
 ### 3. Follow Standards
